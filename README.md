@@ -173,10 +173,13 @@ A partir da pasta principal do projeto, execute:
 cd catalogo-filmes
 ```
 
-Configure a senha do banco de dados:
+Execute o comando abaixo e informe a senha do banco de dados:
 ```powershell
 $env:CATALOGO_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Senha do catalogo_user' -AsSecureString)).Password
 ```
+
+Digite a mesma senha definida para o respectivo usuário do PostgreSQL na seção 5.2. A senha será armazenada temporariamente em uma variável de ambiente.
+
 
 Inicie o microserviço:
 ```powershell
@@ -193,10 +196,12 @@ e execute:
 cd sessoes-ingressos
 ```
 
-Configure a senha do banco de dados:
+Execute o comando abaixo e informe a senha do banco de dados:
 ```powershell
 $env:SESSOES_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Senha do sessoes_user' -AsSecureString)).Password
 ```
+
+Digite a mesma senha definida para o respectivo usuário do PostgreSQL na seção 5.2. A senha será armazenada temporariamente em uma variável de ambiente.
 
 Inicie o microserviço:
 ```powershell
@@ -536,6 +541,24 @@ ao PostgreSQL e verificações dos recursos de monitoramento.
 - A execução integrada dos dois microserviços foi validada no Windows.
 - Não foi implementada uma suíte de testes automatizados. 
 - Os resultados apresentados correspondem às verificações manuais realizadas durante o desenvolvimento.
+
+### 12.6 Validação da instalação a partir do GitHub
+O projeto foi clonado em um novo diretório para validar as instruções de instalação e execução.
+
+| Verificação | Resultado |
+| Clonagem do repositório | Aprovado |
+| Instalação das dependências Python em ambiente virtual isolado | Aprovado |
+| Geração das chaves JWT | Aprovado |
+| Geração dos tokens de autenticação | Aprovado |
+| Compilação e inicialização dos dois microserviços | Aprovado |
+| Health Check dos dois microserviços | Aprovado |
+| Autenticação JWT nos dois microserviços | Aprovado |
+| Criação automática das tabelas em bancos vazios | Aprovado |
+| Criação automática da restrição de unicidade de ingressos por assento | Aprovado |
+
+A validação foi realizada no Windows, utilizando bancos de dados temporários inicialmente vazios e os usuários do PostgreSQL previamente configurados.
+
+Após a conclusão dos testes, os bancos temporários foram removidos, preservando os bancos e os dados originais do projeto.
 
 
 ## 13. Referências
