@@ -1,0 +1,28 @@
+# Arquivos gerados pelo Maven
+target/
+
+# Arquivos compilados
+*.class
+
+# Chaves JWT geradas localmente
+privateKey.pem
+publicKey.pem
+
+# Arquivos com variaveis de ambiente
+.env
+.env.*
+
+# Configuracoes locais das IDEs
+.vscode/
+.idea/
+
+# Arquivos de log
+*.log
+
+# Backups do banco de dados
+*.backup
+*.dump
+
+# Arquivos temporarios do Python
+__pycache__/
+*.pyc
